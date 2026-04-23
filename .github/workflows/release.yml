@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate icons
+        run: node scripts/generate-icons.js
+
+      - name: Bundle plugin
+        working-directory: com.rje.homekit.sdPlugin/plugin
+        run: |
+          npm install
+          npx @vercel/ncc build index.js -m -o ncc_out
+
+      - name: Package plugin
+        run: |
+          PLUGIN_DIR=com.rje.homekit.sdPlugin
+          DIST_DIR=dist
+          mkdir -p "$DIST_DIR"
+          cp -r "$PLUGIN_DIR" "$DIST_DIR/$PLUGIN_DIR"
+          cp "$PLUGIN_DIR/plugin/ncc_out/index.js" "$DIST_DIR/$PLUGIN_DIR/plugin/index.js"
+          rm -rf "$DIST_DIR/$PLUGIN_DIR/plugin/node_modules"
+          rm -rf "$DIST_DIR/$PLUGIN_DIR/plugin/ncc_out"
+          rm -rf "$DIST_DIR/$PLUGIN_DIR/plugin/log"
+          rm -f  "$DIST_DIR/$PLUGIN_DIR/plugin/package-lock.json"
+          cd "$DIST_DIR" && zip -r "$PLUGIN_DIR.zip" "$PLUGIN_DIR"
+          rm -rf "$DIST_DIR/$PLUGIN_DIR"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/com.rje.homekit.sdPlugin.zip
+          generate_release_notes: true
