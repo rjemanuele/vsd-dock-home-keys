@@ -1,0 +1,10 @@
+{
+  "Name": "HomeKit Shortcuts",
+  "Description": "Control any Apple Home accessory via macOS Shortcuts",
+  "Category": "Home",
+  "com.rje.homekit.shortcut": {
+    "Name": "HomeKit Shortcut Button",
+    "Tooltip": "Runs a macOS Shortcut on press and polls state via a second Shortcut"
+  },
+  "Localization": {}
+}

@@ -1,0 +1,73 @@
+{
+  "Actions": [
+    {
+      "Icon": "static/garage-icon",
+      "Name": "Garage Door",
+      "DisableAutomaticStates": true,
+      "States": [{ "Image": "static/garage-icon", "TitleAlignment": "center", "FontSize": "8" }],
+      "Settings": {
+        "getStateShortcut": "", "activateShortcut": "", "deactivateShortcut": "",
+        "actionShortcut": "", "buttonLabel": "GARAGE", "stateMap": "", "pollInterval": 5
+      },
+      "Controllers": [], "UserTitleEnabled": false, "SupportedInMultiActions": false,
+      "Tooltip": "Control a HomeKit garage door via macOS Shortcuts",
+      "UUID": "com.rje.homekit.garage",
+      "PropertyInspectorPath": "propertyInspector/shortcut/index.html"
+    },
+    {
+      "Icon": "static/bulb-icon",
+      "Name": "Light",
+      "DisableAutomaticStates": true,
+      "States": [{ "Image": "static/bulb-icon", "TitleAlignment": "center", "FontSize": "8" }],
+      "Settings": {
+        "getStateShortcut": "", "activateShortcut": "", "deactivateShortcut": "",
+        "actionShortcut": "", "buttonLabel": "LIGHTS", "stateMap": "", "pollInterval": 5
+      },
+      "Controllers": [], "UserTitleEnabled": false, "SupportedInMultiActions": false,
+      "Tooltip": "Control a HomeKit light via macOS Shortcuts",
+      "UUID": "com.rje.homekit.bulb",
+      "PropertyInspectorPath": "propertyInspector/shortcut/index.html"
+    },
+    {
+      "Icon": "static/fan-icon",
+      "Name": "Fan",
+      "DisableAutomaticStates": true,
+      "States": [{ "Image": "static/fan-icon", "TitleAlignment": "center", "FontSize": "8" }],
+      "Settings": {
+        "getStateShortcut": "", "activateShortcut": "", "deactivateShortcut": "",
+        "actionShortcut": "", "buttonLabel": "FAN", "stateMap": "", "pollInterval": 5
+      },
+      "Controllers": [], "UserTitleEnabled": false, "SupportedInMultiActions": false,
+      "Tooltip": "Control a HomeKit fan via macOS Shortcuts",
+      "UUID": "com.rje.homekit.fan",
+      "PropertyInspectorPath": "propertyInspector/shortcut/index.html"
+    },
+    {
+      "Icon": "static/outlet-icon",
+      "Name": "Outlet",
+      "DisableAutomaticStates": true,
+      "States": [{ "Image": "static/outlet-icon", "TitleAlignment": "center", "FontSize": "8" }],
+      "Settings": {
+        "getStateShortcut": "", "activateShortcut": "", "deactivateShortcut": "",
+        "actionShortcut": "", "buttonLabel": "OUTLET", "stateMap": "", "pollInterval": 5
+      },
+      "Controllers": [], "UserTitleEnabled": false, "SupportedInMultiActions": false,
+      "Tooltip": "Control a HomeKit outlet via macOS Shortcuts",
+      "UUID": "com.rje.homekit.outlet",
+      "PropertyInspectorPath": "propertyInspector/shortcut/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "Rob Emanuele",
+  "Name": "HomeKit Shortcuts",
+  "Icon": "static/homekit-icon",
+  "CodePathMac": "plugin/index.js",
+  "Description": "Control any Apple Home accessory via macOS Shortcuts with live state display",
+  "Category": "Home",
+  "CategoryIcon": "static/homekit-icon",
+  "Version": "1.0.0",
+  "URL": "https://github.com",
+  "OS": [{ "Platform": "mac", "MinimumVersion": "12.0" }],
+  "Software": { "MinimumVersion": "3.10.188.226" },
+  "Nodejs": { "Version": "20" }
+}

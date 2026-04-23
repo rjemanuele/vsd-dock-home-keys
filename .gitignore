@@ -1,0 +1,6 @@
+.idea/
+dist/
+com.rje.homekit.sdPlugin/plugin/node_modules/
+com.rje.homekit.sdPlugin/plugin/ncc_out/
+com.rje.homekit.sdPlugin/plugin/log/
+com.rje.homekit.sdPlugin/static/*.png
